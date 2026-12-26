@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayoung 🍅</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    background: #17131f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle, #42304a, #17131f 75%);
+}
+
+.hint {
+    position: absolute;
+    top: 12%;
+    font-size: 20px;
+}
+
+.tomato {
+    position: absolute;
+    width: min(34vw, 190px);
+    aspect-ratio: 1;
+    z-index: 2;
+    animation: launch 1.05s cubic-bezier(.2,.8,.2,1) 2s forwards;
+    filter: drop-shadow(0 16px 18px #0008);
+}
+
+.tomato svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes launch {
+    0% {
+        transform: translateY(0) scale(.8);
+    }
+    65% {
+        transform: translateY(5vh) scale(2.7) rotate(18deg);
+    }
+    100% {
+        transform: translateY(12vh) scale(8) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+.splat {
+    position: absolute;
+    inset: -15%;
+    z-index: 3;
+    opacity: 0;
+
+    background:
+        radial-gradient(ellipse at 50% 48%, #e52519 0 13%, transparent 14%),
+        radial-gradient(ellipse at 35% 38%, #f13a25 0 17%, transparent 18%),
+        radial-gradient(ellipse at 65% 34%, #d91c18 0 19%, transparent 20%),
+        radial-gradient(ellipse at 42% 65%, #e72b1c 0 20%, transparent 21%),
+        radial-gradient(ellipse at 72% 66%, #c91816 0 15%, transparent 16%),
+        radial-gradient(ellipse at 18% 52%, #ed3320 0 8%, transparent 9%),
+        radial-gradient(ellipse at 84% 46%, #ed3320 0 9%, transparent 10%);
+
+    animation:
+        splatIn .35s ease-out 3.05s forwards,
+        splatOut .7s ease-in 5.15s forwards;
+}
+
+.splat::before,
+.splat::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, #e52a1c 0 2.2%, transparent 2.5%),
+        radial-gradient(circle at 86% 22%, #e52a1c 0 1.8%, transparent 2.1%),
+        radial-gradient(circle at 12% 78%, #e52a1c 0 2.4%, transparent 2.7%),
+        radial-gradient(circle at 91% 82%, #e52a1c 0 2%, transparent 2.3%),
+        radial-gradient(circle at 55% 10%, #e52a1c 0 1.5%, transparent 1.8%);
+}
+
+@keyframes splatIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes splatOut {
+    to {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+}
+
+.message {
+    position: relative;
+    z-index: 4;
+    padding: 24px;
+    text-align: center;
+    font-weight: 1000;
+    line-height: 1.05;
+    font-size: clamp(34px, 9vw, 76px);
+    color: white;
+    text-shadow: 0 5px 0 #a31313, 0 10px 24px #0009;
+
+    opacity: 0;
+    transform: scale(.65) rotate(-4deg);
+
+    animation: reveal .55s cubic-bezier(.2,1.5,.4,1) 5.8s forwards;
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+    }
+}
+
+.replay {
+    position: absolute;
+    bottom: 28px;
+    z-index: 5;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 750;
+    color: #24151a;
+    background: white;
+    cursor: pointer;
+    opacity: 0;
+    animation: reveal .4s ease 6.3s forwards;
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene">
+
+    <div class="hint">Incoming tomato... 🍅</div>
+
+    <div class="tomato">
+        <svg viewBox="0 0 200 200">
+            <defs>
+                <radialGradient id="red" cx="35%" cy="28%" r="75%">
+                    <stop offset="0" stop-color="#ff7760"/>
+                    <stop offset=".48" stop-color="#f02c20"/>
+                    <stop offset="1" stop-color="#a90d16"/>
+                </radialGradient>
+            </defs>
+
+            <path d="M100 45 C73 19 35 40 28 77 C16 126 49 171 99 174 C151 178 185 137 174 83 C166 42 128 23 100 45Z"
+                  fill="url(#red)"/>
+
+            <path d="M99 48 C91 29 77 22 63 25 C76 38 83 47 99 53 C91 34 104 20 120 17 C116 33 111 43 102 54 C124 38 142 39 153 48 C134 48 119 53 104 61Z"
+                  fill="#3d9d43" stroke="#246d32"
+                  stroke-width="4" stroke-linejoin="round"/>
+
+            <path d="M58 75 Q72 57 91 68"
+                  fill="none" stroke="#ffb09a"
+                  stroke-width="7" stroke-linecap="round"
+                  opacity=".55"/>
+        </svg>
+    </div>
+
+    <div class="splat"></div>
+
+    <div class="message">
+        CATCH THIS,<br>AYOUNG!
+    </div>
+
+    <button class="replay" onclick="location.reload()">
+        Throw another 🍅
+    </button>
+
+</main>
+
+</body>
+</html>
